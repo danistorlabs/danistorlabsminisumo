@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniSumo 3D | Manual interactivo</title>
+<style>
+:root{--bg:#0b1018;--panel:#121b28;--panel2:#172333;--line:#26384d;--text:#edf4fb;--muted:#9aadc1;--cyan:#52d6d0;--orange:#ff9c55;--green:#8dd17e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 30%,#17283a 0,#0b1018 58%);color:var(--text);font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{height:72px;padding:0 26px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26384d;background:#0c1420dd;backdrop-filter:blur(12px)}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.08em}.brandlogo{width:58px;height:52px;border-radius:11px;background:#f5f7fb;display:flex;align-items:center;justify-content:center;padding:5px;overflow:hidden}.brandlogo img{width:100%;height:100%;object-fit:contain}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.18em;font-weight:600;margin-top:2px}
+.topnote{font-size:12px;color:var(--muted)}main{max-width:1500px;margin:auto;padding:22px;display:grid;grid-template-columns:300px minmax(400px,1fr) 250px;gap:18px;min-height:calc(100vh - 72px)}
+.panel{background:linear-gradient(180deg,#152131f2,#101925f5);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 18px 55px #0003}
+.left{display:flex;flex-direction:column}.panelhead{padding:20px 20px 14px;border-bottom:1px solid var(--line)}.eyebrow{font-size:10px;color:var(--cyan);letter-spacing:.2em;text-transform:uppercase;font-weight:800}.panel h1{font-size:23px;line-height:1.12;margin:8px 0}.panel h2{font-size:16px;margin:0 0 8px}.sub{color:var(--muted);font-size:12px;line-height:1.55}
+.info{padding:19px;flex:1}.tag{display:inline-flex;padding:5px 9px;border:1px solid #31566a;background:#173344;color:#83e3df;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.08em;margin-bottom:12px}
+#partTitle{font-size:20px;margin:0 0 9px}#partDesc{font-size:13px;color:#c1cfdd;line-height:1.65;margin:0 0 16px}
+.specbox{padding:12px;background:#0d1723;border:1px solid #25374a;border-radius:12px;margin-top:10px}.specbox strong{font-size:10px;color:var(--orange);text-transform:uppercase;letter-spacing:.12em}.specbox p{font-size:12px;line-height:1.5;color:#b6c6d6;margin:6px 0 0}
+.hint{margin:0 19px 18px;padding:12px;border-radius:12px;background:#102a30;border:1px solid #24505a;color:#9fe7df;font-size:11px;line-height:1.5}
+.viewer{position:relative;min-height:650px;display:flex;flex-direction:column}.viewerhead{position:absolute;z-index:2;top:17px;left:19px;right:19px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}.viewerhead>*{pointer-events:auto}.viewtitle{font-size:12px;font-weight:800;letter-spacing:.12em}.viewtitle span{display:block;color:var(--muted);font-size:10px;font-weight:500;letter-spacing:0;margin-top:5px}.live{font-size:10px;color:var(--green);background:#183329;border:1px solid #2d5a45;padding:7px 10px;border-radius:99px}
+#scene{width:100%;height:100%;min-height:650px;display:block;cursor:grab}#scene:active{cursor:grabbing}
+.viewhelp{position:absolute;bottom:16px;left:18px;color:#90a5b9;font-size:10px;background:#0b1420bd;padding:8px 11px;border:1px solid #29394a;border-radius:9px}
+.right{padding:18px;display:flex;flex-direction:column;gap:17px}.controls h2{font-size:14px;margin:0 0 12px}.action{width:100%;border:0;border-radius:11px;padding:13px 12px;font-weight:800;font-size:12px;cursor:pointer;transition:.2s;margin-bottom:8px}.action:hover{transform:translateY(-1px);filter:brightness(1.1)}.assemble{background:var(--cyan);color:#082027}.disassemble{background:#27394e;color:#e6f1fb;border:1px solid #3c536c}
+.rangehead{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#b6c7d8;margin-bottom:10px}.rangehead b{color:var(--cyan)}input[type=range]{width:100%;accent-color:var(--cyan);cursor:pointer}.rangeends{display:flex;justify-content:space-between;color:#8297ac;font-size:9px;margin-top:5px}
+.legend{border-top:1px solid var(--line);padding-top:15px}.legend h2{font-size:13px}.legenditem{display:flex;align-items:center;gap:8px;color:#aebfd0;font-size:11px;margin:9px 0}.dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+.parts{border-top:1px solid var(--line);padding-top:14px}.parts h2{font-size:13px}.partlist{display:flex;flex-wrap:wrap;gap:6px}.partchip{background:#1a2a3c;border:1px solid #30445b;color:#bfd0df;padding:6px 8px;border-radius:8px;font-size:10px;cursor:pointer}.partchip:hover,.partchip.active{border-color:var(--cyan);color:var(--cyan);background:#17343d}
+footer{grid-column:1/-1;color:#71869b;font-size:10px;text-align:center;padding:4px}
+@media(max-width:1050px){main{grid-template-columns:270px minmax(350px,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr 1fr}.viewer{grid-row:span 2}.parts{border-top:0;padding-top:0}}
+@media(max-width:720px){header{padding:0 15px}.topnote{display:none}main{display:flex;flex-direction:column;padding:12px}.viewer{order:0;min-height:460px}.left{order:1}.right{order:2;display:flex}.viewer,#scene{min-height:460px}.panelhead{padding:16px}.info{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="brandlogo"><img src="danistorlabs_logo.webp" alt="Logo DanistorLabs"></div><div>DANISTORLABS<small>MINISUMO LAB · MANUAL INTERACTIVO 3D</small></div></div><div class="topnote">Explora · identifica · comprende · ensambla</div></header>
+<main>
+<section class="panel left">
+ <div class="panelhead"><div class="eyebrow">Guía técnica</div><h1>Conoce tu minisumo</h1><div class="sub">Selecciona una pieza del robot para descubrir su función y cómo participa en el combate.</div></div>
+ <div class="info">
+  <div class="tag" id="partTag">VISTA GENERAL</div>
+  <h2 id="partTitle">Robot minisumo</h2>
+  <p id="partDesc">Este robot autónomo está diseñado para detectar a su oponente, desplazarse dentro del dohyo y empujarlo fuera del área de combate. Su estructura integra electrónica de control, sensores, tracción y mecanismos móviles.</p>
+  <div class="specbox"><strong>¿Qué hace?</strong><p id="partFunction">La Raspberry Pi Pico 2W procesa las señales de los sensores y ejecuta la estrategia programada para controlar motores y servomotores.</p></div>
+  <div class="specbox"><strong>Dato de montaje</strong><p id="partTip">Las piezas se muestran de forma ilustrativa. La disposición y las dimensiones pueden ajustarse para coincidir exactamente con tu construcción.</p></div>
+ </div>
+ <div class="hint">💡 Consejo: usa el mouse o el dedo para girar el robot. Haz clic directamente sobre una pieza para consultar su información.</div>
+</section>
+<section class="panel viewer">
+ <div class="viewerhead"><div class="viewtitle">MODELO 3D INTERACTIVO<span>Vista libre · Selección por componentes</span></div><div class="live">● MODELO ACTIVO</div></div>
+ <canvas id="scene"></canvas>
+ <div class="viewhelp">Arrastra para rotar · Rueda para zoom · Clic en una pieza para seleccionarla</div>
+</section>
+<aside class="panel right">
+ <div class="controls"><div class="eyebrow">Control de montaje</div><h2>Ensamblaje</h2>
+  <button class="action assemble" id="assembleBtn">＋ &nbsp; ENSAMBLAR</button>
+  <button class="action disassemble" id="disassembleBtn">↗ &nbsp; DESENSAMBLAR</button>
+ </div>
+ <div><div class="rangehead"><span>Separación de piezas</span><b id="rangeValue">0%</b></div><input id="explodeRange" type="range" min="0" max="100" value="0"><div class="rangeends"><span>ENSAMBLADO</span><span>EXPLOTADO</span></div></div>
+ <div class="legend"><h2>Cómo explorar</h2><div class="legenditem"><i class="dot"></i> Pieza seleccionable</div><div class="legenditem"><i class="dot" style="background:#ff9c55"></i> Componente electrónico</div><div class="legenditem"><i class="dot" style="background:#8dd17e"></i> Tracción y estructura</div></div>
+ <div class="parts"><h2>Componentes</h2><div class="partlist" id="partList"></div></div>
+</aside>
+<footer>Modelo conceptual basado en las fotografías suministradas. No sustituye planos CAD ni representa medidas exactas.</footer>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script>
+
+if(!window.THREE){document.querySelector('.viewtitle span').textContent='No se pudo cargar el motor 3D. Comprueba tu conexión a internet y recarga.';throw new Error('Three.js no disponible');}
+const canvas=document.querySelector('#scene');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,canvas.clientWidth/canvas.clientHeight,.1,100);
+camera.position.set(7,6,9);
+const target=new THREE.Vector3(0,.7,0); let radius=10, theta=.62, phi=1.02;
+function updateCamera(){phi=Math.max(.18,Math.min(Math.PI-.18,phi));camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target)}
+updateCamera();
+scene.add(new THREE.HemisphereLight(0xbad9ff,0x18202b,2.1));
+const key=new THREE.DirectionalLight(0xffffff,3.1);key.position.set(5,9,6);key.castShadow=true;scene.add(key);
+const fill=new THREE.DirectionalLight(0x4bced0,1.3);fill.position.set(-6,4,-5);scene.add(fill);
+const floor=new THREE.Mesh(new THREE.CircleGeometry(5.8,80),new THREE.MeshStandardMaterial({color:0x172333,roughness:.85,metalness:.15}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+const grid=new THREE.GridHelper(11,22,0x35536b,0x25394c);grid.position.y=-.105;scene.add(grid);
+const robot=new THREE.Group();scene.add(robot);
+const parts=[];
+const mat=(color,metalness=.25,roughness=.55)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
+const materials={black:mat(0x20252d,.55),dark:mat(0x111923,.45),green:mat(0x8ab94b,.12),purple:mat(0x8c62c9,.2),white:mat(0xe8e9e3,.12),red:mat(0xb62e35,.35),blue:mat(0x197eaa,.45),gold:mat(0xc49a48,.7),silver:mat(0x9aa7b2,.75),chip:mat(0x182a2b,.35),wire:mat(0xd18a43,.1)};
+const info={
+ chassis:['Estructura','Es la base mecánica donde se fijan y protegen los componentes. Mantiene la geometría del robot y soporta las cargas durante los impactos.','Sirve como soporte para la electrónica, motores, batería y mecanismos.','En tu robot es la carcasa negra que forma el cuerpo principal.'],
+ wheelL:['Rin y neumático izquierdo','La rueda transmite al suelo el movimiento generado por el motorreductor. El rin sostiene el neumático y permite acoplarlo al eje.','Junto con la rueda derecha genera la tracción diferencial para avanzar, retroceder y girar.','El neumático verde aporta agarre; el centro morado representa el rin.'],
+ wheelR:['Rin y neumático derecho','La rueda transmite al suelo el movimiento generado por el motorreductor. El rin sostiene el neumático y permite acoplarlo al eje.','Trabaja junto con la rueda izquierda para maniobrar el minisumo.','Verifica que ambas ruedas queden firmes y alineadas.'],
+ motorL:['Motorreductor izquierdo','Convierte energía eléctrica en movimiento rotacional. La caja reductora disminuye la velocidad y aumenta el torque disponible.','Impulsa la rueda izquierda y permite controlar el desplazamiento del robot.','Está acoplado directamente al conjunto de rueda izquierda.'],
+ motorR:['Motorreductor derecho','Convierte energía eléctrica en movimiento rotacional. La caja reductora disminuye la velocidad y aumenta el torque disponible.','Impulsa la rueda derecha; al variar el sentido de cada motor el robot puede girar.','Está acoplado directamente al conjunto de rueda derecha.'],
+ pico:['Raspberry Pi Pico 2W','Es el microcontrolador principal. Ejecuta el programa, lee los sensores y decide qué acciones realizar.','Coordina la estrategia del minisumo y envía señales de control a los actuadores.','La placa verde visible en la parte superior de tu robot corresponde a la Pico 2W.'],
+ driver:['Driver de motores','Etapa electrónica de potencia que permite controlar el sentido de giro y, según el modelo y conexión, la velocidad de los motores.','Recibe señales lógicas del microcontrolador y conmuta la corriente que necesitan los motores.','No conectes los motores directamente a los pines GPIO de la Pico.'],
+ servoL:['Servomotor izquierdo','Actuador que posiciona su eje en un ángulo determinado mediante una señal de control.','Está montado detrás, sobre la batería, y acciona el brazo unido a la pala izquierda.','Su recorrido real depende del montaje y de los límites configurados en el código.'],
+ servoR:['Servomotor derecho','Actuador que posiciona su eje en un ángulo determinado mediante una señal de control.','Está montado detrás, sobre la batería, y acciona el brazo unido a la pala derecha.','La orientación puede estar invertida respecto al servo izquierdo.'],
+ bladeL:['Pala izquierda','Superficie móvil elevada en la parte trasera del robot. Los servomotores la posicionan para que pueda bajar hacia la zona frontal durante el combate.','Aumenta la capacidad de levantar o desestabilizar al rival.','En tu robot es una de las placas blancas elevadas, montada sobre un brazo accionado por un servomotor.'],
+ bladeR:['Pala derecha','Superficie móvil elevada en la parte trasera que trabaja en conjunto con la pala izquierda.','Permite ampliar la zona frontal de contacto con el oponente.','Está unida al brazo del servomotor correspondiente y se mueve con él.'],
+ sensorF:['Sensores frontales','Detectan la presencia o proximidad del oponente, según el tipo de sensor instalado.','Permiten orientar el ataque cuando el robot identifica al rival.','La representación es genérica; la distancia de detección depende del sensor real.'],
+ sensorLine:['Sensores de borde','Detectan el límite del dohyo para evitar que el robot salga del área de combate.','Ayudan a decidir cuándo frenar, girar o retroceder al encontrar la línea del ring.','Su ubicación y orientación son fundamentales para una lectura confiable.'],
+ battery:['Batería','Almacena la energía que alimenta el sistema durante el funcionamiento.','Suministra energía a la electrónica y a los actuadores mediante las conexiones correspondientes.','La tensión y corriente deben ser compatibles con todos los módulos.'],
+ regulator:['Regulador de batería','Adapta la tensión de la batería al nivel requerido por los circuitos que alimenta.','Entrega una alimentación regulada y ayuda a evitar que los módulos reciban una tensión inadecuada.','Comprueba la tensión de salida antes de conectar la Raspberry Pi o los servos.'],
+ button:['Pulsador / interruptor','Permite abrir o cerrar un circuito de forma manual. Puede utilizarse para encendido, inicio o selección de modos.','Da al operador una forma física de activar o configurar el robot.','En el modelo se representa el interruptor visible en la zona superior.'],
+ wiring:['Cableado','Conecta alimentación, señales de sensores y líneas de control entre los diferentes módulos.','Transporta energía y señales para que todos los subsistemas trabajen coordinadamente.','Mantén los cables sujetos y alejados de ruedas y mecanismos móviles.'],
+ cutter:['Cuchilla / elemento frontal','Elemento rígido frontal que puede formar parte de la geometría de ataque o protección del robot.','Refuerza o define el borde de contacto frontal, según el diseño de tu minisumo.','La forma mostrada es ilustrativa; ajusta el modelo si tu cuchilla tiene otra geometría.']
+};
+function addPart(id,label,origin,explode,build){
+ const g=new THREE.Group();g.name=id;build(g);g.position.copy(origin);robot.add(g);g.userData={id,label,origin:origin.clone(),explode:explode.clone()};parts.push(g);return g;
+}
+function box(g,w,h,d,material,x=0,y=0,z=0,bevel=false){const geo=new THREE.BoxGeometry(w,h,d);const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+function cylinder(g,r1,r2,len,material,x,y,z,rotZ=0){const m=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,len,24),material);m.position.set(x,y,z);m.rotation.z=rotZ;m.castShadow=true;m.receiveShadow=true;g.add(m);return m}
+function rod(g,a,b,r,material){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,d.length(),12),material);m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());m.castShadow=true;g.add(m);return m}
+// Main body and base
+addPart('chassis','Chasis',new THREE.Vector3(0,.48,0),new THREE.Vector3(0,-.2,0),g=>{
+ box(g,2.35,.42,2.35,materials.black,0,0,0);
+ box(g,2.18,.07,2.18,materials.dark,0,.24,0);
+ // front sloped bumper / nose
+ const nose=box(g,1.65,.22,.28,materials.silver,0,-.05,1.22);nose.rotation.x=-.16;
+ // side rails
+ box(g,.12,.35,1.75,materials.dark,-1.08,.12,0);box(g,.12,.35,1.75,materials.dark,1.08,.12,0);
+});
+// wheels at sides
+for(const [id,x] of [['wheelL',-1.42],['wheelR',1.42]]) addPart(id,id==='wheelL'?'Rin y neumático izquierdo':'Rin y neumático derecho',new THREE.Vector3(x,.48,0),new THREE.Vector3(x*1.65,.1,0),g=>{
+ const tire=new THREE.Mesh(new THREE.CylinderGeometry(.57,.57,.38,32),materials.green);tire.rotation.z=Math.PI/2;tire.castShadow=true;g.add(tire);
+ const rim=new THREE.Mesh(new THREE.CylinderGeometry(.34,.34,.405,28),materials.purple);rim.rotation.z=Math.PI/2;g.add(rim);
+ const hub=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.43,20),materials.silver);hub.rotation.z=Math.PI/2;g.add(hub);
+});
+// motors
+for(const [id,x] of [['motorL',-.99],['motorR',.99]]) addPart(id,id==='motorL'?'Motorreductor izquierdo':'Motorreductor derecho',new THREE.Vector3(x,.64,-.1),new THREE.Vector3(x*1.65,.7,-.3),g=>{
+ box(g,.48,.48,.85,materials.gold,0,0,0);box(g,.42,.38,.25,materials.dark,0,0,.48);cylinder(g,.11,.11,.18,materials.silver,0,0,.67,Math.PI/2);
+});
+// electronics top
+addPart('pico','Raspberry Pi Pico 2W',new THREE.Vector3(0,.91,-.05),new THREE.Vector3(0,1.7,-.1),g=>{
+ box(g,1.42,.12,.64,mat(0x168b65,.3),0,0,0);
+ box(g,.42,.1,.42,materials.silver,-.15,.09,-.02);
+ box(g,.22,.1,.22,materials.chip,.35,.09,.02);
+ box(g,.16,.08,.16,materials.chip,.58,.08,-.15);
+ for(let i=0;i<8;i++){box(g,.045,.045,.05,materials.gold,-.61+i*.17,.09,.32);box(g,.045,.045,.05,materials.gold,-.61+i*.17,.09,-.32)}
+});
+addPart('driver','Driver de motores',new THREE.Vector3(-.48,.91,.67),new THREE.Vector3(-1.25,1.45,1.1),g=>{
+ box(g,.82,.13,.65,materials.red);box(g,.3,.08,.3,materials.chip,0,.1,0);
+ for(let i=0;i<4;i++)box(g,.1,.12,.09,materials.silver,-.3+i*.2,.1,-.25);
+});
+addPart('battery','Batería',new THREE.Vector3(0,.78,-.78),new THREE.Vector3(0,2.05,-1.3),g=>{
+ box(g,1.05,.38,.55,materials.dark);box(g,.85,.05,.4,mat(0x343d4b),0,.22,0);
+});
+addPart('regulator','Regulador de batería',new THREE.Vector3(.75,.92,.55),new THREE.Vector3(1.35,1.55,1.1),g=>{
+ box(g,.48,.12,.42,materials.blue);box(g,.16,.12,.15,materials.silver,0,.1,0);cylinder(g,.07,.07,.1,materials.gold,.14,.12,-.1);
+});
+addPart('button','Pulsador / interruptor',new THREE.Vector3(-.95,1.02,.68),new THREE.Vector3(-1.7,1.6,1.3),g=>{
+ cylinder(g,.12,.12,.18,materials.silver,0,0,0);cylinder(g,.075,.075,.12,materials.dark,0,.13,0);
+});
+// servos and horns, toward front (+z)
+// Servos ubicados detrás, sobre la batería, como en las fotografías.
+ // Cada servo queda unido directamente al brazo que sostiene su pala.
+for(const [id,x] of [['servoL',-.52],['servoR',.52]]) addPart(id,id==='servoL'?'Servomotor izquierdo':'Servomotor derecho',new THREE.Vector3(x,1.12,-.88),new THREE.Vector3(x*1.65,1.85,-1.55),g=>{
+ box(g,.38,.32,.48,materials.dark);
+ box(g,.28,.08,.22,materials.blue,0,.19,0);
+ cylinder(g,.065,.065,.14,materials.silver,0,.27,.12);
+ rod(g,[0,.25,.10],[0,.93,.02],.075,materials.dark);
+});
+// Palas blancas verticales, elevadas hacia arriba desde la parte trasera.
+for(const [id,x] of [['bladeL',-.67],['bladeR',.67]]) addPart(id,id==='bladeL'?'Pala izquierda':'Pala derecha',new THREE.Vector3(x,2.02,-.98),new THREE.Vector3(x*1.65,2.85,-1.8),g=>{
+ const panel=box(g,.92,1.22,.13,materials.white,0,.12,0);
+ panel.rotation.z=x<0?-.045:.045;
+ box(g,.18,.22,.2,materials.dark,0,-.56,0);
+});
+// front sensors
+for(const [id,x] of [['sensorF',-.42],['sensorF2',.42]]) addPart(id,id==='sensorF'?'Sensor frontal izquierdo':'Sensor frontal derecho',new THREE.Vector3(x,.66,1.25),new THREE.Vector3(x*1.8,1.15,2.0),g=>{
+ box(g,.25,.2,.18,materials.dark);box(g,.15,.1,.08,materials.silver,0,0,.12);
+ cylinder(g,.045,.045,.05,materials.red,0,0,.17);
+});
+addPart('sensorLine','Sensores de borde',new THREE.Vector3(0,.28,1.35),new THREE.Vector3(0,.95,2.5),g=>{
+ for(const x of [-.72,.72]){box(g,.25,.12,.18,materials.dark,x,0,0);box(g,.1,.05,.06,materials.red,x,0,.11)}
+});
+// front cutter represented as bar
+addPart('cutter','Cuchilla / elemento frontal',new THREE.Vector3(0,.34,1.42),new THREE.Vector3(0,.75,2.8),g=>{
+ const b=box(g,1.65,.1,.16,materials.silver,0,0,.1);b.rotation.x=-.12;
+});
+// cable bundle as colored curved-ish rods
+addPart('wiring','Cableado',new THREE.Vector3(0,1.12,.35),new THREE.Vector3(0,1.9,.5),g=>{
+ const cols=[0xff9b45,0x35a8d8,0xe5c94f,0xd9e3ec,0x44b67b];
+ cols.forEach((c,i)=>{const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.5+i*.15,0,-.15),new THREE.Vector3(-.2+i*.1,.25,.05),new THREE.Vector3(.1+i*.12,.1,.25),new THREE.Vector3(.45-i*.08,.03,.15)]);const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.018,7,false),mat(c,.1,.4));g.add(tube)});
+});
+function setExplode(v){const t=v/100;parts.forEach(p=>{p.position.copy(p.userData.origin).lerp(p.userData.explode,t);});document.querySelector('#rangeValue').textContent=v+'%';document.querySelector('#explodeRange').value=v;}
+const range=document.querySelector('#explodeRange');range.addEventListener('input',e=>setExplode(+e.target.value));
+document.querySelector('#assembleBtn').onclick=()=>{setExplode(0);selectPart(null)};
+document.querySelector('#disassembleBtn').onclick=()=>{setExplode(100);selectPart(null)};
+let selected=null;
+function selectPart(p){
+ selected=p;
+ document.querySelectorAll('.partchip').forEach(b=>b.classList.toggle('active',p&&b.dataset.id===p.userData.id));
+ if(!p){document.querySelector('#partTag').textContent='VISTA GENERAL';document.querySelector('#partTitle').textContent='Robot minisumo';document.querySelector('#partDesc').textContent='Este robot autónomo está diseñado para detectar a su oponente, desplazarse dentro del dohyo y empujarlo fuera del área de combate. Su estructura integra electrónica de control, sensores, tracción y mecanismos móviles.';document.querySelector('#partFunction').textContent='La Raspberry Pi Pico 2W procesa las señales de los sensores y ejecuta la estrategia programada para controlar motores y servomotores.';document.querySelector('#partTip').textContent='Las piezas se muestran de forma ilustrativa. La disposición y las dimensiones pueden ajustarse para coincidir exactamente con tu construcción.';return}
+ const d=info[p.userData.id]||info.sensorF;
+ document.querySelector('#partTag').textContent='COMPONENTE SELECCIONADO';document.querySelector('#partTitle').textContent=d[0];document.querySelector('#partDesc').textContent=d[1];document.querySelector('#partFunction').textContent=d[2];document.querySelector('#partTip').textContent=d[3];
+}
+let dragging=false,lastX=0,lastY=0;
+canvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!dragging)return;theta-=(e.clientX-lastX)*.008;phi-=(e.clientY-lastY)*.008;lastX=e.clientX;lastY=e.clientY;updateCamera()});
+canvas.addEventListener('pointerup',()=>dragging=false);
+canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('wheel',e=>{e.preventDefault();radius=Math.max(4,Math.min(17,radius+e.deltaY*.008));updateCamera()},{passive:false});
+const list=document.querySelector('#partList');
+parts.forEach(p=>{const b=document.createElement('button');b.className='partchip';b.textContent=p.userData.label;b.dataset.id=p.userData.id;b.onclick=()=>{setExplode(Math.max(+range.value,55));selectPart(p)};list.appendChild(b)});
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
+canvas.addEventListener('pointerdown',e=>{const r=canvas.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;raycaster.setFromCamera(pointer,camera);const hits=raycaster.intersectObjects(robot.children,true);if(hits.length){let o=hits[0].object;while(o.parent&&o.parent!==robot)o=o.parent;if(o.parent===robot)selectPart(o)}});
+const resize=new ResizeObserver(()=>{const w=canvas.clientWidth,h=canvas.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});resize.observe(canvas);
+function animate(){requestAnimationFrame(animate);renderer.render(scene,camera)}animate();
+</script>
+</body>
+</html>
